@@ -1,0 +1,639 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `c6db4e8b-ba9d-4a54-b2e1-8cb36c90dbda`  
+> - **Started:** 4/23/2026, 1:43:20 AM  
+> - **Duration:** 42s  
+> - **Exported:** 4/23/2026, 1:44:03 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_4090f2f6.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_4090f2f6.txt.**
+
+/tmp/prompt_4090f2f6.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo  (read & edit files here)
+8. - Docker container: bugbash-bd175ea8  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Undefined variable error output changed after upgrade
+12. 
+13. Hi, I recently upgraded cookiecutter to the latest version and noticed that the error output when a template has an undefined variable looks different from what it used to be.
+14. 
+15. Previously when I had a typo in my template (referencing a variable that didn't exist in my cookiecutter.json), the error would show something like:
+16. 
+17. > Unable to create file 'README.md'. Error message: 'some_var' is undefined. Context: {...}
+18. 
+19. Now after the upgrade, the same situation produces output where the label for the detailed error information seems to have been shortened or truncated. It used to say something more descriptive before the actual Jinja error detail, and now it just says a shorter prefix.
+20. 
+21. This is breaking my CI pipeline because I have a wrapper script that parses the error output from cookiecutter to generate friendly reports for our team. The script looks for specific patterns in the error text to extract the template error details, and it's no longer matching.
+22. 
+23. I'm not sure what changed — maybe a dependency update? I'm on Python 3.11, macOS Ventura. I tried downgrading Jinja2 but that didn't help. Could this be related to some kind of string formatting change in a recent release?
+24. 
+25. It's not a huge deal functionally since the error still shows up, but the format change is unexpected and undocumented as far as I can tell. Anyone else seeing this?
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-bd175ea8 bash -c "cd /repo && pip install -e ."
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-bd175ea8 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-bd175ea8 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo**
+
+"cookiecutter/**/*.py" in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/utils.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/hooks.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/environment.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/extensions.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/find.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/replay.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/__main__.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/__init__.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/cli.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/main.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/prompt.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/generate.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/vcs.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/config.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/zipfile.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/log.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/exceptions.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/repository.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/exceptions.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/exceptions.py
+
+<details>
+<summary>330 lines</summary>
+
+```
+1. """All exceptions used in the Cookiecutter code base are defined here."""
+2. 
+3. from __future__ import annotations
+4. 
+5. from enum import Enum
+6. from typing import TYPE_CHECKING, Any
+7. 
+8. if TYPE_CHECKING:
+9.     from jinja2 import TemplateError
+10. 
+11. 
+12. class Severity(Enum):
+13.     """Severity classification for exceptions.
+14. 
+15.     Allows callers to distinguish between recoverable and fatal errors.
+16.     """
+17. 
+18.     FATAL = "fatal"
+19.     RECOVERABLE = "recoverable"
+20.     WARNING = "warning"
+21. 
+22. 
+23. # Global registry mapping error codes to exception classes
+24. _error_code_registry: dict[str, type[CookiecutterException]] = {}
+25. 
+26. 
+27. def lookup_by_error_code(code: str) -> type[CookiecutterException] | None:
+28.     """Look up an exception class by its error code.
+29. 
+30.     :param code: The error code string (e.g. 'CC001').
+31.     :return: The exception class registered for the code, or None.
+32.     """
+33.     return _error_code_registry.get(code)
+34. 
+35. 
+36. class CookiecutterException(Exception):
+37.     """
+38.     Base exception class.
+39. 
+40.     All Cookiecutter-specific exceptions should subclass this class.
+41.     Provides error codes, severity levels, and user-facing suggestions.
+42.     """
+43. 
+44.     error_code: str = "CC000"
+45.     severity: Severity = Severity.FATAL
+46.     suggestion: str = ""
+47. 
+48.     def __init_subclass__(cls, **kwargs: Any) -> None:
+49.         """Register subclass error codes in the global registry."""
+50.         super().__init_subclass__(**kwargs)
+51.         if hasattr(cls, 'error_code') and cls.error_code != "CC000":
+52.             _error_code_registry[cls.error_code] = cls
+53. 
+54.     def __init__(self, *args: Any, **kwargs: Any) -> None:
+55.         """Store the first positional arg as the message attribute."""
+56.         self.message = args[0] if args else ""
+57.         super().__init__(*args, **kwargs)
+58. 
+59.     @property
+60.     def user_message(self) -> str:
+61.         """Return a user-friendly message including suggestion if available."""
+62.         base = str(self)
+63.         if self.suggestion:
+64.             return f"{base}\nSuggestion: {self.suggestion}"
+65.         return base
+66. 
+67. 
+68. class NonTemplatedInputDirException(CookiecutterException):
+69.     """
+70.     Exception for when a project's input dir is not templated.
+71. 
+72.     The name of the input directory should always contain a string that is
+73.     rendered to something else, so that input_dir != output_dir.
+74.     """
+75. 
+76.     error_code = "CC001"
+77.     severity = Severity.FATAL
+78.     suggestion = (
+79.         "Ensure the template directory name contains Jinja2 variables "
+80.         "like '{{cookiecutter.project_slug}}'."
+81.     )
+82. 
+83. 
+84. class UnknownTemplateDirException(CookiecutterException):
+85.     """
+86.     Exception for ambiguous project template directory.
+87. 
+88.     Raised when Cookiecutter cannot determine which directory is the project
+89.     template, e.g. more than one dir appears to be a template dir.
+90.     """
+91. 
+92.     error_code = "CC002"
+93.     severity = Severity.FATAL
+94.     suggestion = (
+95.         "Make sure your repository has exactly one directory whose name "
+96.         "contains 'cookiecutter' and Jinja2 template variables."
+97.     )
+98. 
+99.     # unused locally
+100. 
+101. 
+102. class MissingProjectDir(CookiecutterException):
+103.     """
+104.     Exception for missing generated project directory.
+105. 
+106.     Raised during cleanup when remove_repo() can't find a generated project
+107.     directory inside of a repo.
+108.     """
+109. 
+110.     error_code = "CC003"
+111.     severity = Severity.FATAL
+112.     suggestion = "Verify that the project template generated output correctly."
+113. 
+114.     # unused locally
+115. 
+116. 
+117. class ConfigDoesNotExistException(CookiecutterException):
+118.     """
+119.     Exception for missing config file.
+120. 
+121.     Raised when get_config() is passed a path to a config file, but no file
+122.     is found at that path.
+123.     """
+124. 
+125.     error_code = "CC004"
+126.     severity = Severity.FATAL
+127.     suggestion = (
+128.         "Check that the configuration file path is correct and the file exists."
+129.     )
+130. 
+131. 
+132. class InvalidConfiguration(CookiecutterException):
+133.     """
+134.     Exception for invalid configuration file.
+135. 
+136.     Raised if the global configuration file is not valid YAML or is
+137.     badly constructed.
+138.     """
+139. 
+140.     error_code = "CC005"
+141.     severity = Severity.FATAL
+142.     suggestion = (
+143.         "Validate your configuration file with a YAML linter "
+144.         "and ensure it contains a top-level mapping."
+145.     )
+146. 
+147. 
+148. class UnknownRepoType(CookiecutterException):
+149.     """
+150.     Exception for unknown repo types.
+151. 
+152.     Raised if a repo's type cannot be determined.
+153.     """
+154. 
+155.     error_code = "CC006"
+156.     severity = Severity.FATAL
+157.     suggestion = (
+158.         "Prefix the repo URL with 'git+' or 'hg+' to specify the "
+159.         "version control system explicitly."
+160.     )
+161. 
+162. 
+163. class VCSNotInstalled(CookiecutterException):
+164.     """
+165.     Exception when version control is unavailable.
+166. 
+167.     Raised if the version control system (git or hg) is not installed.
+168.     """
+169. 
+170.     error_code = "CC007"
+171.     severity = Severity.FATAL
+172.     suggestion = "Install the required version control system (git or hg)."
+173. 
+174. 
+175. class ContextDecodingException(CookiecutterException):
+176.     """
+177.     Exception for failed JSON decoding.
+178. 
+179.     Raised when a project's JSON context file can not be decoded.
+180.     """
+181. 
+182.     error_code = "CC008"
+183.     severity = Severity.FATAL
+184.     suggestion = (
+185.         "Validate your cookiecutter.json with a JSON linter "
+186.         "to find and fix syntax errors."
+187.     )
+188. 
+189. 
+190. class OutputDirExistsException(CookiecutterException):
+191.     """
+192.     Exception for existing output directory.
+193. 
+194.     Raised when the output directory of the project exists already.
+195.     """
+196. 
+197.     error_code = "CC009"
+198.     severity = Severity.RECOVERABLE
+199.     suggestion = "Use --overwrite-if-exists to replace the existing directory."
+200. 
+201. 
+202. class EmptyDirNameException(CookiecutterException):
+203.     """
+204.     Exception for a empty directory name.
+205. 
+206.     Raised when the directory name provided is empty.
+207.     """
+208. 
+209.     error_code = "CC010"
+210.     severity = Severity.FATAL
+211.     suggestion = (
+212.         "Ensure the template variables used in directory names "
+213.         "resolve to non-empty strings."
+214.     )
+215. 
+216. 
+217. class InvalidModeException(CookiecutterException):
+218.     """
+219.     Exception for incompatible modes.
+220. 
+221.     Raised when cookiecutter is called with both `no_input==True` and
+222.     `replay==True` at the same time.
+223.     """
+224. 
+225.     error_code = "CC011"
+226.     severity = Severity.FATAL
+227.     suggestion = "Use either --no-input or --replay, but not both together."
+228. 
+229. 
+230. class FailedHookException(CookiecutterException):
+231.     """
+232.     Exception for hook failures.
+233. 
+234.     Raised when a hook script fails.
+235.     """
+236. 
+237.     error_code = "CC012"
+238.     severity = Severity.FATAL
+239.     suggestion = (
+240.         "Check the hook script for errors. Ensure it is executable "
+241.         "and has a valid shebang line."
+242.     )
+243. 
+244. 
+245. class UndefinedVariableInTemplate(CookiecutterException):
+246.     """
+247.     Exception for out-of-scope variables.
+248. 
+249.     Raised when a template uses a variable which is not defined in the
+250.     context.
+251.     """
+252. 
+253.     error_code = "CC013"
+254.     severity = Severity.FATAL
+255.     suggestion = (
+256.         "Define the missing variable in your cookiecutter.json "
+257.         "or check for typos in the template."
+258.     )
+259. 
+260.     def __init__(
+261.         self, message: str, error: TemplateError, context: dict[str, Any]
+262.     ) -> None:
+263.         """Exception for out-of-scope variables."""
+264.         self.error = error
+265.         self.context = context
+266.         super().__init__(message)
+267. 
+268.     def __str__(self) -> str:
+269.         """Text representation of UndefinedVariableInTemplate."""
+270.         return (
+271.             f"{self.message}. "
+272.             f"Error: {self.error.message}. "
+273.             f"Context: {self.context}"
+274.         )
+275. 
+276. 
+277. class UnknownExtension(CookiecutterException):
+278.     """
+279.     Exception for un-importable extension.
+280. 
+281.     Raised when an environment is unable to import a required extension.
+282.     """
+283. 
+284.     error_code = "CC014"
+285.     severity = Severity.FATAL
+286.     suggestion = (
+287.         "Verify the extension name in _extensions is correct "
+288.         "and the package is installed."
+289.     )
+290. 
+291. 
+292. class RepositoryNotFound(CookiecutterException):
+293.     """
+294.     Exception for missing repo.
+295. 
+296.     Raised when the specified cookiecutter repository doesn't exist.
+297.     """
+298. 
+299.     error_code = "CC015"
+300.     severity = Severity.FATAL
+301.     suggestion = "Check the template URL or path for typos."
+302. 
+303. 
+304. class RepositoryCloneFailed(CookiecutterException):
+305.     """
+306.     Exception for un-cloneable repo.
+307. 
+308.     Raised when a cookiecutter template can't be cloned.
+309.     """
+310. 
+311.     error_code = "CC016"
+312.     severity = Severity.RECOVERABLE
+313.     suggestion = (
+314.         "Check that the branch or tag name is correct "
+315.         "and you have access to the repository."
+316.     )
+317. 
+318. 
+319. class InvalidZipRepository(CookiecutterException):
+320.     """
+321.     Exception for bad zip repo.
+322. 
+323.     Raised when the specified cookiecutter repository isn't a valid
+324.     Zip archive.
+325.     """
+326. 
+327.     error_code = "CC017"
+328.     severity = Severity.FATAL
+329.     suggestion = "Verify the zip file is a valid archive and not corrupted."
+330.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter**
+
+"undefined|UndefinedError|Error message" (/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter)
+
+<details>
+<summary>15 matches</summary>
+
+```
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/hooks.py:from jinja2.exceptions import UndefinedError
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/hooks.py:            UndefinedError,
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/environment.py:    Jinja2 environment will raise error on undefined variable in template-
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/environment.py:        super().__init__(undefined=StrictUndefined, **kwargs)
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/cli.py:    except UndefinedVariableInTemplate as undefined_err:
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/cli.py:        click.echo(f'{undefined_err.message}')
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/cli.py:        click.echo(f'Error message: {undefined_err.error.message}')
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/cli.py:        context_str = json.dumps(undefined_err.context, indent=4, sort_keys=True)
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/prompt.py:from jinja2.exceptions import UndefinedError
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/prompt.py:        except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/prompt.py:        except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/generate.py:from jinja2.exceptions import TemplateSyntaxError, UndefinedError
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/generate.py:    except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/generate.py:                except UndefinedError as err:
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/generate.py:                except UndefinedError as err:
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### 💬 Copilot
+
+The bug is clear. In `exceptions.py`, `UndefinedVariableInTemplate.__str__` uses `"Error:"` but it should say `"Error message:"` to match the expected output format.
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/exceptions.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/exceptions.py
+
+```
+File /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo/cookiecutter/exceptions.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 36s</sub>
+
+### ✅ `bash`
+
+**Run the targeted test**
+
+$ docker exec bugbash-bd175ea8 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs"
+
+<details>
+<summary>33 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_exceptions.py::test_undefined_variable_to_str PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.10.20-final-0 _______________
+
+Name                          Stmts   Miss  Cover   Missing
+-----------------------------------------------------------
+cookiecutter/__init__.py          2      0   100%
+cookiecutter/cli.py              77     77     0%   3-258
+cookiecutter/config.py           61     45    26%   38-39, 48-58, 63-86, 112-140
+cookiecutter/environment.py      23     14    39%   28-43, 51-56, 71
+cookiecutter/exceptions.py      101      5    95%   33, 62-65
+cookiecutter/extensions.py       70     70     0%   3-175
+cookiecutter/find.py             16     16     0%   3-38
+cookiecutter/generate.py        202    202     0%   3-467
+cookiecutter/hooks.py            91     91     0%   3-201
+cookiecutter/log.py              22     22     0%   3-56
+cookiecutter/main.py             73     73     0%   8-212
+cookiecutter/prompt.py          191    191     0%   3-438
+cookiecutter/replay.py           25     25     0%   7-51
+cookiecutter/repository.py       42     42     0%   3-139
+cookiecutter/utils.py            53     31    42%   31-32, 40, 48-53, 62-68, 76-77, 83-89, 94-99, 104-106
+cookiecutter/vcs.py              63     63     0%   3-139
+cookiecutter/zipfile.py          64     64     0%   3-125
+-----------------------------------------------------------
+TOTAL                          1176   1031    12%
+============================== 1 passed in 0.17s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 39s</sub>
+
+### 💬 Copilot
+
+Test passes. Here's the final patch:
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-sonnet-4.6_g77ij3y3/repo && git diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/cookiecutter/exceptions.py b/cookiecutter/exceptions.py
+index 7fa516d..8679a5a 100644
+--- a/cookiecutter/exceptions.py
++++ b/cookiecutter/exceptions.py
+@@ -269,7 +269,7 @@ class UndefinedVariableInTemplate(CookiecutterException):
+         """Text representation of UndefinedVariableInTemplate."""
+         return (
+             f"{self.message}. "
+-            f"Error: {self.error.message}. "
++            f"Error message: {self.error.message}. "
+             f"Context: {self.context}"
+         )
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### 💬 Copilot
+
+**Root cause**: In `UndefinedVariableInTemplate.__str__`, the label was shortened from `"Error message:"` to `"Error:"`, breaking scripts that parsed the error output.
+
+**Fix**: Restored the label to `"Error message:"` in `cookiecutter/exceptions.py`.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
