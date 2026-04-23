@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: cookiecutter/cookiecutter
+- Local repo: /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-opus-4.6_bzu6kjkv/repo  (read & edit files here)
+- Docker container: bugbash-fbf637e7  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Undefined variable error output changed after upgrade
+
+Hi, I recently upgraded cookiecutter to the latest version and noticed that the error output when a template has an undefined variable looks different from what it used to be.
+
+Previously when I had a typo in my template (referencing a variable that didn't exist in my cookiecutter.json), the error would show something like:
+
+> Unable to create file 'README.md'. Error message: 'some_var' is undefined. Context: {...}
+
+Now after the upgrade, the same situation produces output where the label for the detailed error information seems to have been shortened or truncated. It used to say something more descriptive before the actual Jinja error detail, and now it just says a shorter prefix.
+
+This is breaking my CI pipeline because I have a wrapper script that parses the error output from cookiecutter to generate friendly reports for our team. The script looks for specific patterns in the error text to extract the template error details, and it's no longer matching.
+
+I'm not sure what changed — maybe a dependency update? I'm on Python 3.11, macOS Ventura. I tried downgrading Jinja2 but that didn't help. Could this be related to some kind of string formatting change in a recent release?
+
+It's not a huge deal functionally since the error still shows up, but the format change is unexpected and undocumented as far as I can tell. Anyone else seeing this?
+
+## Setup (if needed)
+```bash
+docker exec bugbash-fbf637e7 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-opus-4.6_bzu6kjkv/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-fbf637e7 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-opus-4.6_bzu6kjkv/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-opus-4.6_bzu6kjkv/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-fbf637e7 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_claude-opus-4.6_bzu6kjkv/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
