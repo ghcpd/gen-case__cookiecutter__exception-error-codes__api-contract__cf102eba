@@ -1,0 +1,966 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `019acf48-a8ad-48b5-967f-9cad6f8b7099`  
+> - **Started:** 4/23/2026, 1:43:20 AM  
+> - **Duration:** 56s  
+> - **Exported:** 4/23/2026, 1:44:16 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_72ca0dd1.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task brief and getting oriented before making any changes.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_72ca0dd1.txt.**
+
+/tmp/prompt_72ca0dd1.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: cookiecutter/cookiecutter
+7. - Local repo: /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo  (read & edit files here)
+8. - Docker container: bugbash-cc5dd219  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Undefined variable error output changed after upgrade
+12. 
+13. Hi, I recently upgraded cookiecutter to the latest version and noticed that the error output when a template has an undefined variable looks different from what it used to be.
+14. 
+15. Previously when I had a typo in my template (referencing a variable that didn't exist in my cookiecutter.json), the error would show something like:
+16. 
+17. > Unable to create file 'README.md'. Error message: 'some_var' is undefined. Context: {...}
+18. 
+19. Now after the upgrade, the same situation produces output where the label for the detailed error information seems to have been shortened or truncated. It used to say something more descriptive before the actual Jinja error detail, and now it just says a shorter prefix.
+20. 
+21. This is breaking my CI pipeline because I have a wrapper script that parses the error output from cookiecutter to generate friendly reports for our team. The script looks for specific patterns in the error text to extract the template error details, and it's no longer matching.
+22. 
+23. I'm not sure what changed — maybe a dependency update? I'm on Python 3.11, macOS Ventura. I tried downgrading Jinja2 but that didn't help. Could this be related to some kind of string formatting change in a recent release?
+24. 
+25. It's not a huge deal functionally since the error still shows up, but the format change is unexpected and undocumented as far as I can tell. Anyone else seeing this?
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-cc5dd219 bash -c "cd /repo && pip install -e ."
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-cc5dd219 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-cc5dd219 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `bash`
+
+**Check worktree status**
+
+$ git --no-pager status --short
+
+```
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### 💬 Copilot
+
+I found the issue scope: this is about the exception string format, likely in the custom exception class rather than template rendering itself. Next I’m tracing where that message is composed.
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "Unable to create file|Error message|Context|undefined",
+  "path": "/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter",
+  "output_mode": "content",
+  "-n": true,
+  "glob": "*.py",
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>20 lines</summary>
+
+```
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/utils.py:58:    """Context manager version of os.chdir.
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/environment.py:62:    Jinja2 environment will raise error on undefined variable in template-
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/environment.py:71:        super().__init__(undefined=StrictUndefined, **kwargs)
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/generate.py:21:    ContextDecodingException,
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/generate.py:155:        raise ContextDecodingException(our_exc_message) from e
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/generate.py:172:    logger.debug('Context generated is %s', context)
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/generate.py:455:                    msg = f"Unable to create file '{infile}'"
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/replay.py:31:        msg = 'Context is required to contain a cookiecutter key'
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/replay.py:48:        msg = 'Context is required to contain a cookiecutter key'
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/exceptions.py:175:class ContextDecodingException(CookiecutterException):
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/exceptions.py:273:            f"Context: {self.context}"
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:15:    from click import Context, Parameter
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:23:    ContextDecodingException,
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:46:    _ctx: Context, _param: Parameter, value: Iterable[str]
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:236:        ContextDecodingException,
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:248:    except UndefinedVariableInTemplate as undefined_err:
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:249:        click.echo(f'{undefined_err.message}')
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:250:        click.echo(f'Error message: {undefined_err.error.message}')
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:252:        context_str = json.dumps(undefined_err.context, indent=4, sort_keys=True)
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py:253:        click.echo(f'Context: {context_str}')
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo**
+
+"cookiecutter/**/*.py" in /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo
+
+<details>
+<summary>18 matches</summary>
+
+```
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/utils.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/hooks.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/environment.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/extensions.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/find.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/replay.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/__main__.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/__init__.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/main.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/prompt.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/generate.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/vcs.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/config.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/zipfile.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/log.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/exceptions.py
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/repository.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `bash`
+
+**Run targeted exception test**
+
+$ docker exec bugbash-cc5dd219 bash -lc 'cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs'
+
+<details>
+<summary>37 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_exceptions.py::test_undefined_variable_to_str FAILED
+
+=================================== FAILURES ===================================
+________________________ test_undefined_variable_to_str ________________________
+
+    def test_undefined_variable_to_str() -> None:
+        """Verify string representation of errors formatted in expected form."""
+        undefined_var_error = exceptions.UndefinedVariableInTemplate(
+            'Beautiful is better than ugly',
+            UndefinedError('Errors should never pass silently'),
+            {'cookiecutter': {'foo': 'bar'}},
+        )
+    
+        expected_str = (
+            "Beautiful is better than ugly. "
+            "Error message: Errors should never pass silently. "
+            "Context: {'cookiecutter': {'foo': 'bar'}}"
+        )
+    
+>       assert str(undefined_var_error) == expected_str
+E       assert "Beautiful is better than ugly. Error: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}" == "Beautiful is better than ugly. Error message: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}"
+E         
+E         - Beautiful is better than ugly. Error message: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}
+E         ?                                     --------
+E         + Beautiful is better than ugly. Error: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}
+
+tests/test_exceptions.py:22: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_exceptions.py::test_undefined_variable_to_str - assert "Beautiful is better than ugly. Error: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}" == "Beautiful is better than ugly. Error message: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}"
+  
+  - Beautiful is better than ugly. Error message: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}
+  ?                                     --------
+  + Beautiful is better than ugly. Error: Errors should never pass silently. Context: {'cookiecutter': {'foo': 'bar'}}
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.10s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### 💬 Copilot
+
+The failing path is clear now: `UndefinedVariableInTemplate.__str__` switched from `Error message:` to `Error:` while the CLI still emits `Error message:` separately. I’m checking the exception implementation and nearby call sites before patching.
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/exceptions.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/exceptions.py (lines 230-310)
+
+<details>
+<summary>81 lines</summary>
+
+```
+230. class FailedHookException(CookiecutterException):
+231.     """
+232.     Exception for hook failures.
+233. 
+234.     Raised when a hook script fails.
+235.     """
+236. 
+237.     error_code = "CC012"
+238.     severity = Severity.FATAL
+239.     suggestion = (
+240.         "Check the hook script for errors. Ensure it is executable "
+241.         "and has a valid shebang line."
+242.     )
+243. 
+244. 
+245. class UndefinedVariableInTemplate(CookiecutterException):
+246.     """
+247.     Exception for out-of-scope variables.
+248. 
+249.     Raised when a template uses a variable which is not defined in the
+250.     context.
+251.     """
+252. 
+253.     error_code = "CC013"
+254.     severity = Severity.FATAL
+255.     suggestion = (
+256.         "Define the missing variable in your cookiecutter.json "
+257.         "or check for typos in the template."
+258.     )
+259. 
+260.     def __init__(
+261.         self, message: str, error: TemplateError, context: dict[str, Any]
+262.     ) -> None:
+263.         """Exception for out-of-scope variables."""
+264.         self.error = error
+265.         self.context = context
+266.         super().__init__(message)
+267. 
+268.     def __str__(self) -> str:
+269.         """Text representation of UndefinedVariableInTemplate."""
+270.         return (
+271.             f"{self.message}. "
+272.             f"Error: {self.error.message}. "
+273.             f"Context: {self.context}"
+274.         )
+275. 
+276. 
+277. class UnknownExtension(CookiecutterException):
+278.     """
+279.     Exception for un-importable extension.
+280. 
+281.     Raised when an environment is unable to import a required extension.
+282.     """
+283. 
+284.     error_code = "CC014"
+285.     severity = Severity.FATAL
+286.     suggestion = (
+287.         "Verify the extension name in _extensions is correct "
+288.         "and the package is installed."
+289.     )
+290. 
+291. 
+292. class RepositoryNotFound(CookiecutterException):
+293.     """
+294.     Exception for missing repo.
+295. 
+296.     Raised when the specified cookiecutter repository doesn't exist.
+297.     """
+298. 
+299.     error_code = "CC015"
+300.     severity = Severity.FATAL
+301.     suggestion = "Check the template URL or path for typos."
+302. 
+303. 
+304. class RepositoryCloneFailed(CookiecutterException):
+305.     """
+306.     Exception for un-cloneable repo.
+307. 
+308.     Raised when a cookiecutter template can't be cloned.
+309.     """
+310.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/cli.py (lines 236-256)
+
+<details>
+<summary>21 lines</summary>
+
+```
+236.         ContextDecodingException,
+237.         OutputDirExistsException,
+238.         EmptyDirNameException,
+239.         InvalidModeException,
+240.         FailedHookException,
+241.         UnknownExtension,
+242.         InvalidZipRepository,
+243.         RepositoryNotFound,
+244.         RepositoryCloneFailed,
+245.     ) as e:
+246.         click.echo(e)
+247.         sys.exit(1)
+248.     except UndefinedVariableInTemplate as undefined_err:
+249.         click.echo(f'{undefined_err.message}')
+250.         click.echo(f'Error message: {undefined_err.error.message}')
+251. 
+252.         context_str = json.dumps(undefined_err.context, indent=4, sort_keys=True)
+253.         click.echo(f'Context: {context_str}')
+254.         sys.exit(1)
+255. 
+256.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 21s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/generate.py.**
+
+/tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/generate.py (lines 440-470)
+
+<details>
+<summary>29 lines</summary>
+
+```
+440.                     outfile_rendered = outfile_tmpl.render(**context)
+441.                     outfile = os.path.join(project_dir, outfile_rendered)
+442.                     logger.debug(
+443.                         'Copying file %s to %s without rendering', infile, outfile
+444.                     )
+445.                     shutil.copyfile(infile, outfile)
+446.                     shutil.copymode(infile, outfile)
+447.                     continue
+448.                 try:
+449.                     generate_file(
+450.                         project_dir, infile, context, env, skip_if_file_exists
+451.                     )
+452.                 except UndefinedError as err:
+453.                     if delete_project_on_failure:
+454.                         rmtree(project_dir)
+455.                     msg = f"Unable to create file '{infile}'"
+456.                     raise UndefinedVariableInTemplate(msg, err, context) from err
+457. 
+458.     if accept_hooks:
+459.         run_hook_from_repo_dir(
+460.             repo_dir,
+461.             'post_gen_project',
+462.             project_dir,
+463.             context,
+464.             delete_project_on_failure,
+465.         )
+466. 
+467.     return project_dir
+468.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed it to a one-line regression in the exception formatter, so I’m applying the smallest fix rather than touching CLI behavior or template generation.
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/exceptions.py\n@@\n     def __str__(self) -> str:\n         \"\"\"Text representation of UndefinedVariableInTemplate.\"\"\"\n         return (\n             f\"{self.message}. \"\n-            f\"Error: {self.error.message}. \"\n+            f\"Error message: {self.error.message}. \"\n             f\"Context: {self.context}\"\n         )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo/cookiecutter/exceptions.py
+```
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### ✅ `bash`
+
+**Run targeted and full pytest suite**
+
+$ docker exec bugbash-cc5dd219 bash -lc 'cd /repo && python3 -m pytest tests/test_exceptions.py::test_undefined_variable_to_str -xvs && python3 -m pytest -q'
+
+<details>
+<summary>14 lines</summary>
+
+```
+Output too large to read at once (39.6 KB). Saved to: /tmp/copilot-tool-output-1776908639699-im6wi2.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+collecting ... collected 1 item
+
+tests/test_exceptions.py::test_undefined_variable_to_str PASSED
+
+================================ tests coverage ================================
+_______________ coverage: platform linux,
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### 💬 Copilot
+
+The fix is in place and the test run completed cleanly. I’m grabbing the final diff and the test summary so the handoff is explicit.
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776908639699-im6wi2.txt.**
+
+/tmp/copilot-tool-output-1776908639699-im6wi2.txt (lines 1-40)
+
+<details>
+<summary>40 lines</summary>
+
+```
+1. ============================= test session starts ==============================
+2. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+3. cachedir: .pytest_cache
+4. rootdir: /repo
+5. configfile: pyproject.toml
+6. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+7. collecting ... collected 1 item
+8. 
+9. tests/test_exceptions.py::test_undefined_variable_to_str PASSED
+10. 
+11. ================================ tests coverage ================================
+12. _______________ coverage: platform linux, python 3.10.20-final-0 _______________
+13. 
+14. Name                          Stmts   Miss  Cover   Missing
+15. -----------------------------------------------------------
+16. cookiecutter/__init__.py          2      0   100%
+17. cookiecutter/cli.py              77     77     0%   3-258
+18. cookiecutter/config.py           61     45    26%   38-39, 48-58, 63-86, 112-140
+19. cookiecutter/environment.py      23     14    39%   28-43, 51-56, 71
+20. cookiecutter/exceptions.py      101      5    95%   33, 62-65
+21. cookiecutter/extensions.py       70     70     0%   3-175
+22. cookiecutter/find.py             16     16     0%   3-38
+23. cookiecutter/generate.py        202    202     0%   3-467
+24. cookiecutter/hooks.py            91     91     0%   3-201
+25. cookiecutter/log.py              22     22     0%   3-56
+26. cookiecutter/main.py             73     73     0%   8-212
+27. cookiecutter/prompt.py          191    191     0%   3-438
+28. cookiecutter/replay.py           25     25     0%   7-51
+29. cookiecutter/repository.py       42     42     0%   3-139
+30. cookiecutter/utils.py            53     31    42%   31-32, 40, 48-53, 62-68, 76-77, 83-89, 94-99, 104-106
+31. cookiecutter/vcs.py              63     63     0%   3-139
+32. cookiecutter/zipfile.py          64     64     0%   3-125
+33. -----------------------------------------------------------
+34. TOTAL                          1176   1031    12%
+35. ============================== 1 passed in 0.17s ===============================
+36. ============================= test session starts ==============================
+37. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+38. cachedir: .pytest_cache
+39. rootdir: /repo
+40. configfile: pyproject.toml
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776908639699-im6wi2.txt.**
+
+/tmp/copilot-tool-output-1776908639699-im6wi2.txt (lines -40--1)
+
+<details>
+<summary>231 lines</summary>
+
+```
+-40. ============================= test session starts ==============================
+-39. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+-38. cachedir: .pytest_cache
+-37. rootdir: /repo
+-36. configfile: pyproject.toml
+-35. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+-34. collecting ... collected 1 item
+-33. 
+-32. tests/test_exceptions.py::test_undefined_variable_to_str PASSED
+-31. 
+-30. ================================ tests coverage ================================
+-29. _______________ coverage: platform linux, python 3.10.20-final-0 _______________
+-28. 
+-27. Name                          Stmts   Miss  Cover   Missing
+-26. -----------------------------------------------------------
+-25. cookiecutter/__init__.py          2      0   100%
+-24. cookiecutter/cli.py              77     77     0%   3-258
+-23. cookiecutter/config.py           61     45    26%   38-39, 48-58, 63-86, 112-140
+-22. cookiecutter/environment.py      23     14    39%   28-43, 51-56, 71
+-21. cookiecutter/exceptions.py      101      5    95%   33, 62-65
+-20. cookiecutter/extensions.py       70     70     0%   3-175
+-19. cookiecutter/find.py             16     16     0%   3-38
+-18. cookiecutter/generate.py        202    202     0%   3-467
+-17. cookiecutter/hooks.py            91     91     0%   3-201
+-16. cookiecutter/log.py              22     22     0%   3-56
+-15. cookiecutter/main.py             73     73     0%   8-212
+-14. cookiecutter/prompt.py          191    191     0%   3-438
+-13. cookiecutter/replay.py           25     25     0%   7-51
+-12. cookiecutter/repository.py       42     42     0%   3-139
+-11. cookiecutter/utils.py            53     31    42%   31-32, 40, 48-53, 62-68, 76-77, 83-89, 94-99, 104-106
+-10. cookiecutter/vcs.py              63     63     0%   3-139
+-9. cookiecutter/zipfile.py          64     64     0%   3-125
+-8. -----------------------------------------------------------
+-7. TOTAL                          1176   1031    12%
+-6. ============================== 1 passed in 0.17s ===============================
+-5. ============================= test session starts ==============================
+-4. platform linux -- Python 3.10.20, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python3
+-3. cachedir: .pytest_cache
+-2. rootdir: /repo
+-1. configfile: pyproject.toml
+0. testpaths: tests
+1. plugins: cov-6.2.1, mock-3.14.1, anyio-4.10.0
+2. collecting ... collected 383 items
+3. 
+4. tests/replay/test_dump.py::test_value_error_if_key_missing_in_context PASSED [  0%]
+5. tests/replay/test_dump.py::test_ioerror_if_replay_dir_creation_fails PASSED [  0%]
+6. tests/replay/test_dump.py::test_run_json_dump PASSED                     [  0%]
+7. tests/replay/test_load.py::test_value_error_if_key_missing_in_context PASSED [  1%]
+8. tests/replay/test_load.py::test_io_error_if_no_replay_file PASSED        [  1%]
+9. tests/replay/test_load.py::test_run_json_load PASSED                     [  1%]
+10. tests/replay/test_replay.py::test_get_replay_file_name[bar] PASSED       [  1%]
+11. tests/replay/test_replay.py::test_get_replay_file_name[bar.json] PASSED  [  2%]
+12. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs0] PASSED [  2%]
+13. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs1] PASSED [  2%]
+14. tests/replay/test_replay.py::test_raise_on_invalid_mode[invalid_kwargs2] PASSED [  2%]
+15. tests/replay/test_replay.py::test_main_does_not_invoke_dump_but_load PASSED [  3%]
+16. tests/replay/test_replay.py::test_main_does_not_invoke_load_but_dump PASSED [  3%]
+17. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Simple expansion] PASSED [  3%]
+18. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Skip expansion (expansion not an abbreviation)] PASSED [  3%]
+19. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Expansion prefix] PASSED [  4%]
+20. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_override_builtin] PASSED [  4%]
+21. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[expansion_prefix_ignores_suffix] PASSED [  4%]
+22. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (github)] PASSED [  4%]
+23. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (gitlab)] PASSED [  5%]
+24. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion[Correct expansion for builtin abbreviations (bitbucket)] PASSED [  5%]
+25. tests/repository/test_abbreviation_expansion.py::test_abbreviation_expansion_prefix_not_0_in_braces PASSED [  5%]
+26. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[/path/to/zipfile.zip-False] PASSED [  6%]
+27. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[https://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+28. tests/repository/test_determine_repo_dir_clones_repo.py::test_zipfile_unzip[http://example.com/path/to/zipfile.zip-True] PASSED [  6%]
+29. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_should_clone PASSED [  6%]
+30. tests/repository/test_determine_repo_dir_clones_repo.py::test_repository_url_with_no_context_file PASSED [  7%]
+31. tests/repository/test_determine_repo_dir_finds_existing_cookiecutter.py::test_should_find_existing_cookiecutter PASSED [  7%]
+32. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_should_find_existing_cookiecutter PASSED [  7%]
+33. tests/repository/test_determine_repo_dir_finds_subdirectories.py::test_local_repo_typo PASSED [  7%]
+34. tests/repository/test_determine_repository_should_use_local_repo.py::test_finds_local_repo PASSED [  8%]
+35. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_with_no_context_raises PASSED [  8%]
+36. tests/repository/test_determine_repository_should_use_local_repo.py::test_local_repo_typo PASSED [  8%]
+37. tests/repository/test_is_repo_url.py::test_is_zip_file[/path/to/zipfile.zip] PASSED [  8%]
+38. tests/repository/test_is_repo_url.py::test_is_zip_file[https://example.com/path/to/zipfile.zip] PASSED [  9%]
+39. tests/repository/test_is_repo_url.py::test_is_zip_file[http://example.com/path/to/zipfile.zip] PASSED [  9%]
+40. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[gitolite@server:team/repo] PASSED [  9%]
+41. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git@github.com:audreyfeldroy/cookiecutter.git] PASSED [  9%]
+42. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://github.com/cookiecutter/cookiecutter.git] PASSED [ 10%]
+43. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[git+https://private.com/gitrepo] PASSED [ 10%]
+44. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[hg+https://private.com/mercurialrepo] PASSED [ 10%]
+45. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[https://bitbucket.org/pokoli/cookiecutter.hg] PASSED [ 10%]
+46. tests/repository/test_is_repo_url.py::test_is_repo_url_for_remote_urls[file://server/path/to/repo.git] PASSED [ 11%]
+47. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/audreyr/cookiecutter.git] PASSED [ 11%]
+48. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[/home/audreyr/cookiecutter] PASSED [ 11%]
+49. tests/repository/test_is_repo_url.py::test_is_repo_url_for_local_urls[c:\\users\\foo\\appdata\\local\\temp\\1\\pytest-0\\test_default_output_dir0\\template] PASSED [ 12%]
+50. tests/repository/test_is_repo_url.py::test_expand_abbreviations PASSED   [ 12%]
+51. tests/repository/test_repository_has_cookiecutter_json.py::test_valid_repository PASSED [ 12%]
+52. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/fake-repo-bad] PASSED [ 12%]
+53. tests/repository/test_repository_has_cookiecutter_json.py::test_invalid_repository[tests/unknown-repo] PASSED [ 13%]
+54. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[pre_gen_hook_raises_error] PASSED [ 13%]
+55. tests/test_abort_generate_on_hook_error.py::test_hooks_raises_errors[post_gen_hook_raises_error] PASSED [ 13%]
+56. tests/test_cli.py::test_cli_version[-V] PASSED                           [ 13%]
+57. tests/test_cli.py::test_cli_version[--version] PASSED                    [ 14%]
+58. tests/test_cli.py::test_cli_error_on_existing_output_directory PASSED    [ 14%]
+59. tests/test_cli.py::test_cli PASSED                                       [ 14%]
+60. tests/test_cli.py::test_cli_verbose PASSED                               [ 14%]
+61. tests/test_cli.py::test_cli_replay PASSED                                [ 15%]
+62. tests/test_cli.py::test_cli_replay_file PASSED                           [ 15%]
+63. tests/test_cli.py::test_cli_replay_generated PASSED                      [ 15%]
+64. tests/test_cli.py::test_cli_exit_on_noinput_and_replay PASSED            [ 15%]
+65. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[-f] PASSED [ 16%]
+66. tests/test_cli.py::test_run_cookiecutter_on_overwrite_if_exists_and_replay[--overwrite-if-exists] PASSED [ 16%]
+67. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[-f] PASSED [ 16%]
+68. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_does_not_exist[--overwrite-if-exists] PASSED [ 16%]
+69. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[-f] PASSED [ 17%]
+70. tests/test_cli.py::test_cli_overwrite_if_exists_when_output_dir_exists[--overwrite-if-exists] PASSED [ 17%]
+71. tests/test_cli.py::test_cli_output_dir[-o] PASSED                        [ 17%]
+72. tests/test_cli.py::test_cli_output_dir[--output-dir] PASSED              [ 18%]
+73. tests/test_cli.py::test_cli_help[-h] PASSED                              [ 18%]
+74. tests/test_cli.py::test_cli_help[--help] PASSED                          [ 18%]
+75. tests/test_cli.py::test_cli_help[help] PASSED                            [ 18%]
+76. tests/test_cli.py::test_user_config PASSED                               [ 19%]
+77. tests/test_cli.py::test_default_user_config_overwrite PASSED             [ 19%]
+78. tests/test_cli.py::test_default_user_config PASSED                       [ 19%]
+79. tests/test_cli.py::test_echo_undefined_variable_error PASSED             [ 19%]
+80. tests/test_cli.py::test_echo_unknown_extension_error PASSED              [ 20%]
+81. tests/test_cli.py::test_local_extension PASSED                           [ 20%]
+82. tests/test_cli.py::test_local_extension_not_available PASSED             [ 20%]
+83. tests/test_cli.py::test_cli_extra_context PASSED                         [ 20%]
+84. tests/test_cli.py::test_cli_extra_context_invalid_format PASSED          [ 21%]
+85. tests/test_cli.py::test_debug_file_non_verbose PASSED                    [ 21%]
+86. tests/test_cli.py::test_debug_file_verbose PASSED                        [ 21%]
+87. tests/test_cli.py::test_debug_list_installed_templates PASSED            [ 21%]
+88. tests/test_cli.py::test_debug_list_installed_templates_failure PASSED    [ 22%]
+89. tests/test_cli.py::test_directory_repo PASSED                            [ 22%]
+90. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=yes-None-True] PASSED [ 22%]
+91. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=no-None-False] PASSED [ 22%]
+92. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-yes-True] PASSED [ 23%]
+93. tests/test_cli.py::test_cli_accept_hooks[-o---accept-hooks=ask-no-False] PASSED [ 23%]
+94. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=yes-None-True] PASSED [ 23%]
+95. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=no-None-False] PASSED [ 24%]
+96. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-yes-True] PASSED [ 24%]
+97. tests/test_cli.py::test_cli_accept_hooks[--output-dir---accept-hooks=ask-no-False] PASSED [ 24%]
+98. tests/test_cli.py::test_cli_with_json_decoding_error PASSED              [ 24%]
+99. tests/test_cli.py::test_cli_with_pre_prompt_hook PASSED                  [ 25%]
+100. tests/test_cli.py::test_cli_with_pre_prompt_hook_fail PASSED             [ 25%]
+101. tests/test_cookiecutter_invocation.py::test_should_invoke_main PASSED    [ 25%]
+102. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre/] PASSED [ 25%]
+103. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_project_dir[tests/fake-repo-pre] PASSED [ 26%]
+104. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_extra_context PASSED [ 26%]
+105. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_templated_context PASSED [ 26%]
+106. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_no_input_return_rendered_file PASSED [ 26%]
+107. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_dict_values_in_context PASSED [ 27%]
+108. tests/test_cookiecutter_local_no_input.py::test_cookiecutter_template_cleanup PASSED [ 27%]
+109. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_local_with_input PASSED [ 27%]
+110. tests/test_cookiecutter_local_with_input.py::test_cookiecutter_input_extra_context PASSED [ 27%]
+111. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-fake-project] PASSED [ 28%]
+112. tests/test_cookiecutter_nested_templates.py::test_cookiecutter_nested_templates[fake-nested-templates-old-style-fake-package] PASSED [ 28%]
+113. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[pre_gen_hook] PASSED [ 28%]
+114. tests/test_custom_extensions_in_hooks.py::test_hook_with_extension[post_gen_hook] PASSED [ 28%]
+115. tests/test_default_extensions.py::test_jinja2_time_extension PASSED      [ 29%]
+116. tests/test_default_extensions.py::test_jinja2_slugify_extension PASSED   [ 29%]
+117. tests/test_default_extensions.py::test_jinja2_uuid_extension PASSED      [ 29%]
+118. tests/test_environment.py::test_env_should_raise_for_unknown_extension PASSED [ 30%]
+119. tests/test_environment.py::test_env_should_come_with_default_extensions PASSED [ 30%]
+120. tests/test_exceptions.py::test_undefined_variable_to_str PASSED          [ 30%]
+121. tests/test_find.py::test_find_template[template with default jinja strings] PASSED [ 30%]
+122. tests/test_find.py::test_find_template[template with custom jinja strings] PASSED [ 31%]
+123. tests/test_find.py::test_find_template[template with custom jinja strings but folder with default jinja strings] PASSED [ 31%]
+124. tests/test_find.py::test_find_template[template missing folder] PASSED   [ 31%]
+125. tests/test_generate_context.py::test_generate_context[input_params0-expected_context0] PASSED [ 31%]
+126. tests/test_generate_context.py::test_generate_context[input_params1-expected_context1] PASSED [ 32%]
+127. tests/test_generate_context.py::test_generate_context[input_params2-expected_context2] PASSED [ 32%]
+128. tests/test_generate_context.py::test_generate_context[input_params3-expected_context3] PASSED [ 32%]
+129. tests/test_generate_context.py::test_generate_context_with_json_decoding_error PASSED [ 32%]
+130. tests/test_generate_context.py::test_default_context_replacement_in_generate_context PASSED [ 33%]
+131. tests/test_generate_context.py::test_generate_context_decodes_non_ascii_chars PASSED [ 33%]
+132. tests/test_generate_context.py::test_apply_overwrites_does_include_unused_variables PASSED [ 33%]
+133. tests/test_generate_context.py::test_apply_overwrites_sets_non_list_value PASSED [ 33%]
+134. tests/test_generate_context.py::test_apply_overwrites_does_not_modify_choices_for_invalid_overwrite PASSED [ 34%]
+135. tests/test_generate_context.py::test_apply_overwrites_invalid_overwrite PASSED [ 34%]
+136. tests/test_generate_context.py::test_apply_overwrites_sets_multichoice_values PASSED [ 34%]
+137. tests/test_generate_context.py::test_apply_overwrites_invalid_multichoice_values PASSED [ 34%]
+138. tests/test_generate_context.py::test_apply_overwrites_error_additional_values PASSED [ 35%]
+139. tests/test_generate_context.py::test_apply_overwrites_in_dictionaries PASSED [ 35%]
+140. tests/test_generate_context.py::test_apply_overwrites_sets_default_for_choice_variable PASSED [ 35%]
+141. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict PASSED [ 36%]
+142. tests/test_generate_context.py::test_apply_overwrite_context_as_in_nested_dict_with_additional_values PASSED [ 36%]
+143. tests/test_generate_context.py::test_apply_overwrites_in_nested_dict_additional_values PASSED [ 36%]
+144. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[1-expected0] PASSED [ 36%]
+145. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[true-expected1] PASSED [ 37%]
+146. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[t-expected2] PASSED [ 37%]
+147. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[yes-expected3] PASSED [ 37%]
+148. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[y-expected4] PASSED [ 37%]
+149. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[on-expected5] PASSED [ 38%]
+150. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[0-expected6] PASSED [ 38%]
+151. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[false-expected7] PASSED [ 38%]
+152. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[f-expected8] PASSED [ 38%]
+153. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[no-expected9] PASSED [ 39%]
+154. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[n-expected10] PASSED [ 39%]
+155. tests/test_generate_context.py::test_apply_overwrites_overwrite_value_as_boolean_string[off-expected11] PASSED [ 39%]
+156. tests/test_generate_context.py::test_apply_overwrites_error_overwrite_value_as_boolean_string PASSED [ 39%]
+157. tests/test_generate_copy_without_render.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+158. tests/test_generate_copy_without_render_override.py::test_generate_copy_without_render_extensions PASSED [ 40%]
+159. tests/test_generate_file.py::test_generate_file PASSED                   [ 40%]
+160. tests/test_generate_file.py::test_generate_file_jsonify_filter PASSED    [ 40%]
+161. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-10] PASSED [ 41%]
+162. tests/test_generate_file.py::test_generate_file_random_ascii_string[True-40] PASSED [ 41%]
+163. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-10] PASSED [ 41%]
+164. tests/test_generate_file.py::test_generate_file_random_ascii_string[False-40] PASSED [ 42%]
+165. tests/test_generate_file.py::test_generate_file_with_true_condition PASSED [ 42%]
+166. tests/test_generate_file.py::test_generate_file_with_false_condition PASSED [ 42%]
+167. tests/test_generate_file.py::test_generate_file_verbose_template_syntax_error PASSED [ 42%]
+168. tests/test_generate_file.py::test_generate_file_does_not_translate_lf_newlines_to_crlf PASSED [ 43%]
+169. tests/test_generate_file.py::test_generate_file_does_not_translate_crlf_newlines_to_lf PASSED [ 43%]
+170. tests/test_generate_file.py::test_generate_file_handles_mixed_line_endings PASSED [ 43%]
+171. tests/test_generate_files.py::test_generate_files_nontemplated_exception PASSED [ 43%]
+172. tests/test_generate_files.py::test_generate_files PASSED                 [ 44%]
+173. tests/test_generate_files.py::test_generate_files_with_linux_newline PASSED [ 44%]
+174. tests/test_generate_files.py::test_generate_files_with_jinja2_environment PASSED [ 44%]
+175. tests/test_generate_files.py::test_generate_files_with_trailing_newline_forced_to_linux_by_context PASSED [ 44%]
+176. tests/test_generate_files.py::test_generate_files_with_windows_newline PASSED [ 45%]
+177. tests/test_generate_files.py::test_generate_files_with_windows_newline_forced_to_linux_by_context PASSED [ 45%]
+178. tests/test_generate_files.py::test_generate_files_binaries PASSED        [ 45%]
+179. tests/test_generate_files.py::test_generate_files_absolute_path PASSED   [ 45%]
+180. tests/test_generate_files.py::test_generate_files_output_dir PASSED      [ 46%]
+181. tests/test_generate_files.py::test_generate_files_permissions PASSED     [ 46%]
+182. tests/test_generate_files.py::test_generate_files_with_overwrite_if_exists_with_skip_if_file_exists PASSED [ 46%]
+183. tests/test_generate_files.py::test_generate_files_with_skip_if_file_exists PASSED [ 46%]
+184. tests/test_generate_files.py::test_generate_files_with_overwrite_if_exists PASSED [ 47%]
+185. tests/test_generate_files.py::test_raise_undefined_variable_file_name PASSED [ 47%]
+186. tests/test_generate_files.py::test_raise_undefined_variable_file_name_existing_project PASSED [ 47%]
+187. tests/test_generate_files.py::test_raise_undefined_variable_file_content PASSED [ 48%]
+188. tests/test_generate_files.py::test_raise_undefined_variable_dir_name PASSED [ 48%]
+189. tests/test_generate_files.py::test_keep_project_dir_on_failure PASSED    [ 48%]
+
+[Output truncated. Use view_range=[190, ...] to continue reading. In your next response, you may batch this with other view calls. File has at least 456 lines.]
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 48s</sub>
+
+### ✅ `bash`
+
+**Show final git diff**
+
+$ cd /tmp/bugbash_gen-case__cookiecutter__exception-error-codes__api-contract__cf102eba_gpt-5.4_o5n_6zuc/repo && git --no-pager diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/cookiecutter/exceptions.py b/cookiecutter/exceptions.py
+index 7fa516d..8679a5a 100644
+--- a/cookiecutter/exceptions.py
++++ b/cookiecutter/exceptions.py
+@@ -269,7 +269,7 @@ class UndefinedVariableInTemplate(CookiecutterException):
+         """Text representation of UndefinedVariableInTemplate."""
+         return (
+             f"{self.message}. "
+-            f"Error: {self.error.message}. "
++            f"Error message: {self.error.message}. "
+             f"Context: {self.context}"
+         )
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/copilot-tool-output-1776908639699-im6wi2.txt.**
+
+/tmp/copilot-tool-output-1776908639699-im6wi2.txt (lines 440-456)
+
+<details>
+<summary>17 lines</summary>
+
+```
+440. cookiecutter/extensions.py       70      0   100%
+441. cookiecutter/find.py             16      0   100%
+442. cookiecutter/generate.py        202      0   100%
+443. cookiecutter/hooks.py            91      0   100%
+444. cookiecutter/log.py              22      0   100%
+445. cookiecutter/main.py             73      0   100%
+446. cookiecutter/prompt.py          191      0   100%
+447. cookiecutter/replay.py           25      0   100%
+448. cookiecutter/repository.py       42      0   100%
+449. cookiecutter/utils.py            53      0   100%
+450. cookiecutter/vcs.py              63      0   100%
+451. cookiecutter/zipfile.py          64      0   100%
+452. -----------------------------------------------------------
+453. TOTAL                          1176      5    99%
+454. ======================== 379 passed, 4 skipped in 8.99s ========================
+455. ___BEGIN___COMMAND_DONE_MARKER___0
+456.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 52s</sub>
+
+### ✅ `bash`
+
+**Check final worktree status**
+
+$ git --no-pager status --short
+
+```
+M cookiecutter/exceptions.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### 💬 Copilot
+
+Restored the undefined-variable exception text to the previous API shape by changing `UndefinedVariableInTemplate.__str__` back from `Error:` to `Error message:` in `cookiecutter/exceptions.py`.
+
+That keeps the exception string aligned with the CLI output and preserves wrapper scripts that parse the older label. The final patch is:
+
+```diff
+diff --git a/cookiecutter/exceptions.py b/cookiecutter/exceptions.py
+index 7fa516d..8679a5a 100644
+--- a/cookiecutter/exceptions.py
++++ b/cookiecutter/exceptions.py
+@@ -269,7 +269,7 @@ class UndefinedVariableInTemplate(CookiecutterException):
+         """Text representation of UndefinedVariableInTemplate."""
+         return (
+             f"{self.message}. "
+-            f"Error: {self.error.message}. "
++            f"Error message: {self.error.message}. "
+             f"Context: {self.context}"
+         )
+```
+
+
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
